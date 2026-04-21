@@ -1,0 +1,36 @@
+{
+  "products": [
+    {
+      "id": 2,
+      "name": "sugar",
+      "category": "grocery",
+      "qty": 50,
+      "min_threshold": 10,
+      "status": "OK"
+    },
+    {
+      "id": 3,
+      "name": "Rice",
+      "category": "grocery",
+      "qty": 50,
+      "min_threshold": 10,
+      "status": "OK"
+    },
+    {
+      "id": 4,
+      "name": "Rice",
+      "category": "grocery",
+      "qty": 5,
+      "min_threshold": 10,
+      "status": "Low Stock"
+    },
+    {
+      "id": 5,
+      "name": "wheat flour",
+      "category": "grocery",
+      "qty": 8,
+      "min_threshold": 20,
+      "status": "Low Stock"
+    }
+  ]
+}
