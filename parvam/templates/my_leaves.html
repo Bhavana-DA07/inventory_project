@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My Leaves · Leave Management System{% endblock %}
+{% block content %}
+<section class="header-row">
+    <div>
+        <span class="eyebrow">Employee portal</span>
+        <h1>My leave history</h1>
+    </div>
+    <a class="ghost-button link-button" href="{{ url_for('apply_leave') }}">New Request</a>
+</section>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Dates</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in leaves %}
+                <tr>
+                    <td>{{ leave.leave_type }}</td>
+                    <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+                    <td>{{ leave.days }}</td>
+                    <td><span class="status-pill {{ leave.status|status_class }}">{{ leave.status }}</span></td>
+                    <td>
+                        <form method="post" action="{{ url_for('delete_leave', leave_id=leave.id) }}">
+                            <button type="submit" class="danger-button">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No leave requests submitted yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

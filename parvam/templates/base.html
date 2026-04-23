@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Leave Management System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        {% if current_user %}
+        <aside class="sidebar">
+            <a class="brand" href="{{ url_for('home_router') }}">
+                <span class="brand-mark">LM</span>
+                <span>
+                    <strong>LeaveFlow</strong>
+                    <small>Office leave manager</small>
+                </span>
+            </a>
+            <nav class="nav-links">
+                {% if current_user.role == 'admin' %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('leaves') }}">Leave Requests</a>
+                <a href="{{ url_for('employees') }}">Employees</a>
+                {% else %}
+                <a href="{{ url_for('apply_leave') }}">Apply Leave</a>
+                <a href="{{ url_for('my_leaves') }}">My Leaves</a>
+                {% endif %}
+            </nav>
+            <div class="profile-card">
+                <p>{{ current_user.name }}</p>
+                <small>{{ current_user.role|title }} · {{ current_user.email }}</small>
+                <form method="post" action="{{ url_for('logout') }}">
+                    <button type="submit" class="ghost-button">Logout</button>
+                </form>
+            </div>
+        </aside>
+        {% endif %}
+
+        <main class="main-content {% if not current_user %}full-width{% endif %}">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

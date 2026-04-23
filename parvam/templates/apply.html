@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Apply Leave · Leave Management System{% endblock %}
+{% block content %}
+<section class="header-row">
+    <div>
+        <span class="eyebrow">Employee portal</span>
+        <h1>Apply for leave</h1>
+        <p class="subtle">Available balance: {{ user.leave_balance }} / {{ user.annual_leave_total }} days</p>
+    </div>
+</section>
+
+<section class="split-grid">
+    <form method="post" class="panel form-card">
+        <h2>Leave request</h2>
+        <label>
+            <span>Leave Type</span>
+            <select name="leave_type" required>
+                <option value="">Select type</option>
+                <option value="Sick">Sick</option>
+                <option value="Casual">Casual</option>
+                <option value="Annual">Annual</option>
+                <option value="Emergency">Emergency</option>
+            </select>
+        </label>
+        <label>
+            <span>Start Date</span>
+            <input type="date" name="start_date" required>
+        </label>
+        <label>
+            <span>End Date</span>
+            <input type="date" name="end_date" required>
+        </label>
+        <button type="submit">Submit Leave Request</button>
+    </form>
+
+    <div class="panel callout-panel">
+        <h2>Request rules</h2>
+        <ul class="simple-list">
+            <li>Days are calculated automatically as inclusive dates.</li>
+            <li>Requests above your current balance are blocked immediately.</li>
+            <li>Approved requests deduct from your balance and update your JSON history.</li>
+        </ul>
+        <a class="text-link" href="{{ url_for('my_leaves') }}">Review my leave history</a>
+    </div>
+</section>
+{% endblock %}

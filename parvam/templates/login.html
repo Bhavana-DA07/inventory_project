@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Login · Leave Management System{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="hero-copy">
+        <span class="eyebrow">Small team workflow</span>
+        <h1>Keep leave approvals clear, fast, and accountable.</h1>
+        <p>Track requests, balances, and employee history in one place. Sign in with the seeded demo accounts below to explore both roles.</p>
+        <div class="demo-box">
+            <p><strong>Admin:</strong> `admin@office.local` / `admin123`</p>
+            <p><strong>Employee:</strong> `aditya@office.local` / `employee123`</p>
+        </div>
+    </div>
+    <form method="post" class="panel form-card auth-card">
+        <h2>Sign in</h2>
+        <label>
+            <span>Username or email</span>
+            <input type="text" name="username" placeholder="admin@office.local" required>
+        </label>
+        <label>
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Enter password" required>
+        </label>
+        <button type="submit">Login</button>
+    </form>
+</section>
+{% endblock %}

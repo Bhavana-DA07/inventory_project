@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Leave Requests · Leave Management System{% endblock %}
+{% block content %}
+<section class="header-row">
+    <div>
+        <span class="eyebrow">Admin queue</span>
+        <h1>All leave requests</h1>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Email</th>
+                    <th>Leave Type</th>
+                    <th>Dates</th>
+                    <th>Days</th>
+                    <th>Balance Snapshot</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in leaves %}
+                <tr>
+                    <td>{{ leave.name }}</td>
+                    <td>{{ leave.email }}</td>
+                    <td>{{ leave.leave_type }}</td>
+                    <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+                    <td>{{ leave.days }}</td>
+                    <td>{{ leave.remaining }} remaining</td>
+                    <td><span class="status-pill {{ leave.status|status_class }}">{{ leave.status }}</span></td>
+                    <td class="action-group">
+                        {% if leave.status == 'Pending' %}
+                        <form method="post" action="{{ url_for('approve_leave', leave_id=leave.id) }}">
+                            <button type="submit">Approve</button>
+                        </form>
+                        <form method="post" action="{{ url_for('reject_leave', leave_id=leave.id) }}">
+                            <button type="submit" class="ghost-button">Reject</button>
+                        </form>
+                        {% endif %}
+                        <form method="post" action="{{ url_for('delete_leave', leave_id=leave.id) }}">
+                            <button type="submit" class="danger-button">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8">No leave requests found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Leave Management System{% endblock %}
+{% block content %}
+<section class="header-row">
+    <div>
+        <span class="eyebrow">Admin dashboard</span>
+        <h1>Office leave overview</h1>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card panel">
+        <small>Employees</small>
+        <strong>{{ stats.employee_count }}</strong>
+    </article>
+    <article class="stat-card panel">
+        <small>Pending Requests</small>
+        <strong>{{ stats.pending_count }}</strong>
+    </article>
+    <article class="stat-card panel">
+        <small>Approved</small>
+        <strong>{{ stats.approved_count }}</strong>
+    </article>
+    <article class="stat-card panel">
+        <small>Rejected</small>
+        <strong>{{ stats.rejected_count }}</strong>
+    </article>
+</section>
+
+<section class="split-grid">
+    <div class="panel">
+        <div class="section-head">
+            <h2>Recent leave activity</h2>
+            <a class="text-link" href="{{ url_for('leaves') }}">See all</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Type</th>
+                        <th>Dates</th>
+                        <th>Days</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in recent_leaves %}
+                    <tr>
+                        <td>{{ leave.name }}</td>
+                        <td>{{ leave.leave_type }}</td>
+                        <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+                        <td>{{ leave.days }}</td>
+                        <td><span class="status-pill {{ leave.status|status_class }}">{{ leave.status }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5">No leave activity yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-head">
+            <h2>Employee balances</h2>
+            <a class="text-link" href="{{ url_for('employees') }}">Manage</a>
+        </div>
+        <div class="balance-list">
+            {% for employee in employees %}
+            <article class="balance-item">
+                <div>
+                    <strong>{{ employee.name }}</strong>
+                    <small>{{ employee.email }}</small>
+                </div>
+                <div class="balance-meta">
+                    <span>{{ employee.leave_balance }} days left</span>
+                    <small>of {{ employee.annual_leave_total }}</small>
+                </div>
+            </article>
+            {% else %}
+            <p>No employees available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

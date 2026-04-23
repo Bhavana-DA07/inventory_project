@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Employees · Leave Management System{% endblock %}
+{% block content %}
+<section class="header-row">
+    <div>
+        <span class="eyebrow">Admin panel</span>
+        <h1>Manage employees</h1>
+    </div>
+    <a class="ghost-button link-button" href="{{ url_for('export_employees') }}">Export CSV</a>
+</section>
+
+<section class="split-grid">
+    <div class="panel">
+        <div class="section-head">
+            <h2>Add or update employee</h2>
+        </div>
+        <form method="post" class="form-card">
+            <input type="hidden" name="employee_id" id="employee_id">
+            <input type="hidden" name="action" id="employee_action" value="create">
+            <label>
+                <span>Name</span>
+                <input type="text" name="name" id="employee_name" required>
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" id="employee_email" required>
+            </label>
+            <label>
+                <span>Role</span>
+                <select name="role" id="employee_role" required>
+                    <option value="employee">Employee</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </label>
+            <label>
+                <span>Total Leave Allocation</span>
+                <input type="number" min="0" name="annual_leave_total" id="employee_total" value="20" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" id="employee_password" placeholder="Required for new employee">
+            </label>
+            <div class="button-row">
+                <button type="submit">Save Employee</button>
+                <button type="button" class="ghost-button" onclick="resetEmployeeForm()">Reset</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="section-head">
+            <h2>Import from CSV</h2>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="form-card">
+            <input type="hidden" name="action" value="import_csv">
+            <label>
+                <span>Upload employee CSV</span>
+                <input type="file" name="csv_file" accept=".csv" required>
+            </label>
+            <button type="submit">Import CSV</button>
+        </form>
+        <p class="subtle">Expected columns: `name`, `email`, `role`, `annual_leave_total`, `password`.</p>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Total</th>
+                    <th>Remaining</th>
+                    <th>JSON Snapshot</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td>{{ employee.name }}</td>
+                    <td>{{ employee.email }}</td>
+                    <td>{{ employee.role|title }}</td>
+                    <td>{{ employee.annual_leave_total }}</td>
+                    <td>{{ employee.leave_balance }}</td>
+                    <td><pre class="json-block">{{ employee.leave_json }}</pre></td>
+                    <td class="action-group">
+                        <button type="button" class="ghost-button" onclick='fillEmployeeForm({{ employee_json[employee.id] | tojson }})'>Edit</button>
+                        {% if employee.role != 'admin' %}
+                        <form method="post" action="{{ url_for('delete_employee', employee_id=employee.id) }}">
+                            <button type="submit" class="danger-button">Delete</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7">No employee records available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+function fillEmployeeForm(employee) {
+    document.getElementById("employee_action").value = "update";
+    document.getElementById("employee_id").value = employee.id;
+    document.getElementById("employee_name").value = employee.name;
+    document.getElementById("employee_email").value = employee.email;
+    document.getElementById("employee_role").value = employee.role;
+    document.getElementById("employee_total").value = employee.annual_leave_total;
+    document.getElementById("employee_password").value = "";
+}
+
+function resetEmployeeForm() {
+    document.getElementById("employee_action").value = "create";
+    document.getElementById("employee_id").value = "";
+    document.getElementById("employee_name").value = "";
+    document.getElementById("employee_email").value = "";
+    document.getElementById("employee_role").value = "employee";
+    document.getElementById("employee_total").value = "20";
+    document.getElementById("employee_password").value = "";
+}
+</script>
+{% endblock %}
